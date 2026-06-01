@@ -1,0 +1,29 @@
+# Configuration for the Zero-Trust CP-ABE Proxy for MinIO.
+# Most fields have sensible defaults and can be overridden via environment
+# variables or a different config file passed with --config.
+
+# MinIO connection parameters — the upstream S3-compatible server.
+minio:
+  endpoint: "localhost:9000"   # MinIO server address and port
+  access_key: "minioadmin"    # MinIO access key (plaintext for MVP; use secrets mgmt in prod)
+  secret_key: "minioadmin"    # MinIO secret key
+  use_ssl: false              # Set to true if MinIO uses TLS
+
+# Proxy runtime parameters.
+proxy:
+  listen_addr: ":8080"        # HTTP listen address for the proxy server
+  max_object_size_mb: 50      # Maximum allowed object size in MB (rejects larger with 413)
+  default_policy: "(dept:finance AND clearance:secret)"  # Fallback ABE policy when no X-Abe-Policy header is provided
+
+# Attribute Authority storage (output of `aa setup`).
+aa:
+  storage_path: "./aa-data"   # Directory containing global.json, pubkeys.json, authority_*.json
+
+# Immutable audit log configuration.
+audit:
+  log_path: "./audit.log"     # Path to the append-only JSON-lines audit log
+  signing_key_path: "./audit_key.pem"  # Path to the HMAC-SHA256 signing key file (hex-encoded)
+
+# Trusted Execution Environment (simulation for MVP — no real hardware protection).
+tee:
+  enabled: true               # Whether to enable TEE simulation (stub)

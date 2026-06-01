@@ -1,0 +1,4 @@
+{
+  "user_gid": "alice@example.com",
+  "attributes": ["dept:finance", "clearance:secret"]
+}

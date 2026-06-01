@@ -1,0 +1,4 @@
+[
+  {"id": "finance-dept", "attrs": ["dept:finance", "clearance:secret"]},
+  {"id": "engineering-dept", "attrs": ["dept:engineering", "clearance:confidential"]}
+]

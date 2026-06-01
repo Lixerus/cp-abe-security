@@ -1,0 +1,23 @@
+# Compiled binaries (root level only)
+/aa
+/client
+/proxy
+/bench_suite
+/bin/
+
+# Audit artifacts
+audit.log
+audit_key.pem
+
+# Wget logs
+wget-log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
